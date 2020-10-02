@@ -9,3 +9,6 @@ has to be done by sudo
 
 to add users to a group
 usermod -aG <group> <name>
+
+To add a group to a folder
+chgrp <group name> <folder name>
