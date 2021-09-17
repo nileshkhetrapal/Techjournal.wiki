@@ -29,3 +29,45 @@ If you want to specify a port, or a range of ports then this is the flag for you
 
 *-p-
 If time is on your side, and you need to be thorough, then this flag scans all of the ports on a system. It may take a while depending on a few factors such as network speed and the total number of ports that are open.
+## Lab 2.1
+* bash -c "echo >/dev/tcp/10.0.5.20/80" #this code will check if tcp port 80 is open 10.0.5.20
+*cat mytargets.txt
+10.0.5.20
+10.0.5.22
+
+*cat mytcpports.txt
+22
+80
+443
+8080
+139
+445
+3389
+110
+119
+123
+145
+135
+389
+989
+990
+161
+*cat portscanner.sh
+#! /bin/bash 
+#made by Devin Paden; shamelessly copied by Nilesh Khetrapal 
+hostfile=$(cat $1 | grep -E '([0-9]{1,3}\.){2}[0-9]{1,3}') 
+portfile=$(cat $2 | grep -E q0-91{1,4}') 
+echo "host,port" 
+for host in $hostfile; do 
+for port in $portfile; do 
+timeout .1 bash -c "echo >/dev/tcp/$host/$port" 2> dev null 
+echo "$host,$port" 
+done 
+done 
+
+*Bash is the most overpowered tool in Linux. CMV. /dev is a directory that contains entries for the physical devices that may or may not be present in the computer. One of these is TCP. When Bash accesses this entry, with an IP and Port, it tries to establish a connection. 
+
+*sudo nmap 10.0.5.22 #this will run the nmap scan against the IP, we will be able to see which ports are up and running on that computer.
+*sudo nmap 10.0.5.22 -p 3389 #this will run the nmap scan only for tcp port number 3389
+*
+##install github on the kali machine. 
