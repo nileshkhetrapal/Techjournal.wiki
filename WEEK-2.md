@@ -71,3 +71,4 @@ done
 *sudo nmap 10.0.5.22 -p 3389 #this will run the nmap scan only for tcp port number 3389
 *
 ##install github on the kali machine. 
+For whatever reason kali's browser refuses to work so I was not able to upload the .sh files
