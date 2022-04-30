@@ -15,7 +15,7 @@ Step 6- The only thing you need to do more is configure the wan by unchecking "B
 
 Extra tips - Use -c to tell the ping command how many times you need it to ping the address.
 Use -h to tell how many hops the tracert command needs to take.  
-###Lab 2- DNS + ADDS
+### Lab 2- DNS + ADDS
 This lab uses a windows server to setup a local domain and DNS server. 
 Step 1- Make sure that the workstation (WKS) can ping the domain host. Make sure that the firewall and the wks are on the same network as the server. 
 Step 2- Set the appropriate IP address for the machine. It can just about anything that is not already used in the network. The gateway has to be the firewall (if the firewall and the server are not on the same network then this will not work). The dns should be the firewall as well. Make it visible and make sure you set the appropriate name. 
